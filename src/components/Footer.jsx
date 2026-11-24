@@ -39,7 +39,7 @@ const LinkedinIcon = (props) => (
   </svg>
 );
 
-export default function Footer({ lang = "fr" }) {
+export default function Footer({ lang = "fr", isProjectPage = false }) {
   const t = translations[lang].footer;
 
   const socialLinks = [
@@ -61,11 +61,11 @@ export default function Footer({ lang = "fr" }) {
   ];
 
   const quickLinks = [
-    { name: t.nav.home, href: "#hero" },
-    { name: t.nav.about, href: "#about" },
-    { name: t.nav.academic, href: "#academic" },
-    { name: t.nav.skills, href: "#stack" },
-    { name: t.nav.projects, href: "#projects" },
+    { name: t.nav.home, href: isProjectPage ? "/#hero" : "#hero" },
+    { name: t.nav.about, href: isProjectPage ? "/#about" : "#about" },
+    { name: t.nav.academic, href: isProjectPage ? "/#academic" : "#academic" },
+    { name: t.nav.skills, href: isProjectPage ? "/#stack" : "#stack" },
+    { name: t.nav.projects, href: isProjectPage ? "/#projects" : "#projects" },
   ];
 
   return (
@@ -76,7 +76,7 @@ export default function Footer({ lang = "fr" }) {
           {/* Section Branding / Presentation */}
           <div className="md:col-span-5 flex flex-col gap-3">
             <a
-              href="#hero"
+              href={isProjectPage ? "/#hero" : "#hero"}
               className="flex items-center gap-2 text-base md:text-lg font-bold text-foreground tracking-wide w-fit"
             >
               <div className="flex items-center justify-center p-0.5 text-primary transition-transform duration-300 group-hover:scale-105">

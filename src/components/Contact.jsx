@@ -6,18 +6,16 @@ export default function Contact({ lang = "fr" }) {
   const t = translations[lang].contact;
 
   return (
-    <section id="contact" className="py-20 bg-muted/30 border-t border-border/60 transition-colors duration-300">
+    <section id="contact" className="py-20 md:py-28 bg-muted/30 border-t border-border/60 transition-colors duration-300">
       <div className="max-w-6xl mx-auto px-6">
 
         {/* Titre et description */}
         <div className="text-left mb-10">
-          <div className="flex items-center gap-2">
-            <span className="text-primary font-mono text-xs font-bold uppercase tracking-wider">
-              {t.title}
-            </span>
-            <div className="w-8 h-0.5 bg-primary/80 rounded-full" />
+          <div className="flex items-center gap-3">
+            <span className="section-kicker">{t.title}</span>
+            <span className="w-10 h-px bg-primary/70" />
           </div>
-          <p className="text-muted-foreground max-w-xl text-xs md:text-sm mt-1.5">
+          <p className="text-muted-foreground max-w-2xl text-sm md:text-base mt-3">
             {t.subtitle}
           </p>
         </div>
@@ -28,7 +26,8 @@ export default function Contact({ lang = "fr" }) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
             className="md:col-span-5 flex flex-col gap-5"
           >
             <div className="p-5 rounded-xl bg-card/70 border border-border/60 backdrop-blur-xs flex flex-col gap-5 shadow-xs">
@@ -67,8 +66,8 @@ export default function Contact({ lang = "fr" }) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
             className="md:col-span-7"
           >
             <ContactForm t={t} />

@@ -4,7 +4,7 @@ export default function Preloader() {
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.5, ease: "easeInOut" } }}
+      exit={{ opacity: 0, transition: { duration: 0.35, ease: "easeOut" } }}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background text-foreground"
     >
       {/* Container Logo / Initiales avec effet de pulsation */}
@@ -20,7 +20,7 @@ export default function Preloader() {
         <motion.div
           initial={{ x: "-100%" }}
           animate={{ x: "0%" }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="w-full h-full bg-primary rounded-full"
         />
       </div>

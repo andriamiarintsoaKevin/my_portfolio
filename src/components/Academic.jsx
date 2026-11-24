@@ -6,18 +6,16 @@ export default function Academic({ lang = "fr" }) {
   const t = translations[lang]?.academic
 
   return (
-    <section id="academic" className="relative py-20 transition-colors duration-300 overflow-hidden">
+    <section id="academic" className="relative py-20 md:py-28 transition-colors duration-300 overflow-hidden">
 
       <div className="max-w-5xl mx-auto px-6 relative z-10">
         {/* En-tête de section */}
         <div className="text-left mb-10">
-          <div className="flex items-center gap-2">
-            <span className="text-primary font-mono text-xs font-bold uppercase tracking-wider">
-              {t.title}
-            </span>
-            <div className="w-8 h-0.5 bg-primary/80 rounded-full" />
+          <div className="flex items-center gap-3">
+            <span className="section-kicker">{t.title}</span>
+            <span className="w-10 h-px bg-primary/70" />
           </div>
-          <p className="text-muted-foreground max-w-xl text-xs md:text-sm mt-1.5">
+          <p className="text-muted-foreground max-w-2xl text-sm md:text-base mt-3">
             {t.subtitle}
           </p>
         </div>
@@ -30,10 +28,10 @@ export default function Academic({ lang = "fr" }) {
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" }}
                 className="relative group"
               >
                 <div className={`absolute -left-6.5 md:-left-8.25 top-1.5 w-5 h-5 rounded-full border-2 flex items-center justify-center 

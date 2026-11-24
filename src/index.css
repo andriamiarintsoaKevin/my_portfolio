@@ -6,30 +6,13 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* 
-   * Responsive Fluid Typography:
-   * - Mobile (< 640px) : ~15px - 16px (évite les textes géants et le décalage de layout)
-   * - Tablette (640px - 1024px) : 16px - 17px
-   * - Desktop (> 1024px) : 18px
-   */
-  font-size: clamp(0.9375rem, 1.2vw + 0.75rem, 1.125rem);
+  font-size: 16px;
   line-height: 1.5;
-  letter-spacing: 0.01em;
-  
-  color-scheme: light dark;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  /* Fallback Media Queries si nécessaire pour des paliers stricts */
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-  
-  @media (max-width: 640px) {
-    font-size: 15px; /* Évite les débordements sur petit écran tout en gardant une excellente lisibilité */
-  }
 
   /* --- MODE CLAIR HAUT DE GAMME (Style SaaS Modern / Stripe) --- */
   --background: oklch(0.985 0.005 260); 
@@ -110,6 +93,7 @@
 
 /* --- MODE SOMBRE HAUT DE GAMME (Dark Slate Pro) --- */
 .dark {
+  color-scheme: dark;
   --background: oklch(0.14 0.015 260);
   --foreground: oklch(0.95 0.005 260);
 
@@ -152,10 +136,22 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
   body {
     @apply bg-background text-foreground transition-colors duration-300;
   }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    @apply font-mono;
+    scroll-behavior: auto;
   }
 }
