@@ -1,13 +1,40 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { CalendarDays, ClipboardList, Plane } from "lucide-react";
 
-export default function ProjectImageSlider({ images, title, imageFit = "cover" }) {
+export default function ProjectImageSlider({
+    images,
+    title,
+    imageFit = "cover",
+    coverType,
+}) {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     if (!images || images.length === 0) {
+        const CoverIcon =
+            coverType === "travel"
+                ? Plane
+                : coverType === "census"
+                    ? ClipboardList
+                    : CalendarDays;
+        const coverClass =
+            coverType === "travel"
+                ? "from-amber-500/20 via-orange-500/5 to-card"
+                : coverType === "census"
+                    ? "from-cyan-500/20 via-sky-500/5 to-card"
+                : "from-violet-500/20 via-primary/10 to-card";
+
         return (
-            <div className="relative h-44 w-full bg-transparent rounded-t-xl flex items-center justify-center">
-                <span className="text-xs text-muted-foreground">Aucune image</span>
+            <div
+                className={`relative h-48 sm:h-52 w-full overflow-hidden rounded-t-xl bg-linear-to-br ${coverClass}`}
+            >
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.12),transparent_55%)]" />
+                <div className="relative flex h-full flex-col items-center justify-center gap-3 text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-background/70 text-primary shadow-lg backdrop-blur">
+                        <CoverIcon className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <span className="font-semibold text-foreground">{title}</span>
+                </div>
             </div>
         );
     }

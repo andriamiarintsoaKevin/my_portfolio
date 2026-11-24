@@ -12,13 +12,14 @@ export const translations = {
     hero: {
       greeting: "Bonjour, je suis Kevin",
       role: "Développeur",
-      stack: "Full Stack",
+      stack: "Full-Stack & Data",
       pitch:
-        "Je conçois des applications web et mobiles performantes et sur mesure. De l'architecture des bases de données jusqu'à l'expérience utilisateur, je donne vie à vos idées.",
+        "Je développe des applications web et mobiles performantes, ainsi que des solutions orientées données. De l’architecture des bases de données à l’analyse et à la visualisation avec Power BI, je transforme vos besoins en outils utiles et fiables.",
       btnProjects: "Découvrir mes projets",
       btnCv: "Télécharger mon CV",
       roles: [
-        "Développeur Full Stack",
+        "Développeur Full-Stack & Data",
+        "Développeur Data & BI",
         "Architecte Bases de Données",
         "Concepteur d'Applications",
         "Analyste Développeur",
@@ -28,9 +29,17 @@ export const translations = {
       badge: "Culture & Profil",
       title: "À propos de moi",
       paragraph1:
-        "Titulaire d'une Licence en Informatique et passionné par le développement web et mobile, j'aime résoudre des problèmes complexes et mettre le numérique au service de projets à fort impact.",
+        "Titulaire d'une Licence en Informatique, je développe des applications web et mobiles et m'intéresse à l'analyse et à la visualisation des données. J'aime résoudre des problèmes concrets avec des solutions numériques utiles.",
       paragraph2:
         "Pour moi, le développement va bien au-delà du code. Il s'agit d'abord de comprendre les besoins réels, de communiquer de manière fluide avec l'équipe et d'architecturer des solutions pérennes, véritablement pensées pour l'utilisateur final.",
+      experience: {
+        eyebrow: "Expérience récente",
+        role: "Stagiaire développeur Full Stack",
+        organization: "Ministère du Travail, de l’Emploi et de la Fonction Publique",
+        period: "Nov. 2025 – févr. 2026",
+        summary:
+          "Développement d’une application de recensement avec Laravel, Inertia.js, React et MySQL, incluant la gestion des rôles et un assistant IA.",
+      },
       highlights: [
         {
           title: "Autonomie & Rigueur",
@@ -53,9 +62,9 @@ export const translations = {
         { name: "Anglais", level: "Compréhension technique" },
       ],
       stats: [
-        { value: "4+", label: "Projets réalisés et en cours" },
-        { value: "8+", label: "Langages & Frameworks maîtrisés" },
-        { value: "3+", label: "Années dans le monde de l'informatique" },
+        { value: "M1", label: "Master en informatique en cours" },
+        { value: "2025–26", label: "Stage développeur Full Stack" },
+        { value: "Web · Mobile · Data", label: "Domaines de développement" },
       ],
     },
     contact: {
@@ -82,45 +91,142 @@ export const translations = {
         db: "Base de données",
         code: "Code source",
         demo: "Démo",
+        details: "Découvrir",
+      },
+      detailLabels: {
+        back: "Retour aux projets",
+        overview: "Présentation",
+        approach: "Conception",
+        features: "Fonctionnalités principales",
+        stack: "Technologies",
+        repositories: "Dépôts GitHub",
+        liveDemo: "Voir le site",
+      },
+      details: {
+        "application-recensement": {
+          category: "Application web · Stage",
+          overview:
+            "Application de recensement réalisée durant mon stage, avec des interfaces adaptées aux rôles des utilisateurs et un assistant IA pour le signalement d’incidents.",
+          approach:
+            "J’ai conçu l’architecture de la base de données et modélisé le système en UML. L’application utilise Laravel, Inertia.js, React et MySQL ; j’ai également optimisé les requêtes SQL et effectué des tests fonctionnels.",
+          features: [
+            "Authentification et gestion des accès par rôle.",
+            "Interfaces adaptées aux différents profils utilisateurs.",
+            "Assistant Gemini pour le signalement d’incidents.",
+            "Modélisation UML, optimisation SQL et tests fonctionnels.",
+          ],
+          sourceNote:
+            "Projet réalisé durant mon stage ; le dépôt source est privé et n’est pas publié.",
+        },
+        planify: {
+          category: "Application mobile · Productivité",
+          overview:
+            "Planify aide à capturer les tâches du quotidien, à construire un planning réaliste et à le valider. L’application fonctionne d’abord en local, avec une synchronisation Supabase facultative.",
+          approach:
+            "Le moteur de planification trie les tâches de façon déterministe selon leur échéance, leur priorité et leur durée. Les données restent disponibles hors ligne dans SQLite.",
+          features: [
+            "Inbox, vues Aujourd’hui et Calendrier, et réglages.",
+            "Prévisualisation, validation et annulation du planning.",
+            "Déplacement des tâches dans le calendrier et rappels facultatifs.",
+            "Connexion et synchronisation Supabase facultatives.",
+          ],
+        },
+        "horizon-voyages": {
+          category: "Site web · Tourisme",
+          overview:
+            "Site vitrine responsive pour Horizon Voyages, une agence de voyage sur mesure. Il présente les destinations, les offres et l’agence, puis permet de prendre contact.",
+          approach:
+            "L’interface associe React et TypeScript à une navigation par routes et à Tailwind CSS pour organiser les différentes pages et garder une expérience cohérente sur mobile comme sur ordinateur.",
+          features: [
+            "Présentation des destinations et des offres de voyage.",
+            "Pages dédiées à l’agence et à ses services.",
+            "Formulaire de contact pour les demandes de devis.",
+            "Navigation responsive avec React Router.",
+          ],
+        },
+        omnistock: {
+          category: "Application mobile · Gestion de stock",
+          overview:
+            "OmniStock est une application mobile de gestion de stock accompagnée d’une API dédiée. Le tableau de bord regroupe les indicateurs d’inventaire et les actions quotidiennes.",
+          approach:
+            "Le client Expo/React Native communique avec une API REST FastAPI. Les dépôts sont séparés entre l’application mobile et le backend, afin de garder chaque partie indépendante.",
+          features: [
+            "Consultation et gestion des produits et catégories.",
+            "Suivi de l’historique des mouvements de stock.",
+            "Scanner de codes-barres intégré à l’application mobile.",
+            "Tableau de bord et authentification.",
+          ],
+        },
+        "bulletin-academique": {
+          category: "Application web · Projet académique",
+          overview:
+            "Application Laravel de gestion des notes et de génération de bulletins scolaires. Elle centralise les données des élèves, des classes, des matières et des résultats.",
+          approach:
+            "Le projet organise les données scolaires dans une application web et génère les bulletins au format PDF. Le dépôt décrit Laravel 12 et la prise en charge de MySQL, MariaDB ou SQLite.",
+          features: [
+            "Gestion des élèves, classes et matières.",
+            "Configuration des coefficients et saisie des notes.",
+            "Ajout d’appréciations et génération de bulletins PDF.",
+            "Tableau de bord avec statistiques et graphiques.",
+          ],
+        },
+        "portfolio-personnel": {
+          category: "Site web · Portfolio",
+          overview:
+            "Portfolio personnel bilingue qui présente mes projets, mon parcours, mes compétences et mes coordonnées, avec des liens vers les dépôts publics.",
+          approach:
+            "L’interface est construite avec React et Vite, stylée avec Tailwind CSS et animée avec Framer Motion. Les pages de projet détaillent les objectifs, les choix techniques et les fonctionnalités.",
+          features: [
+            "Contenu en français et en anglais.",
+            "Pages de présentation détaillées pour les projets.",
+            "Thème clair/sombre et navigation responsive.",
+            "Téléchargement du CV selon la langue sélectionnée.",
+          ],
+        },
       },
       items: [
         {
-          title: "Application de Recensement",
+          title: "Application de recensement",
           pitch:
-            "Conception et développement d'une application web pour le MTEFoP intégrée avec un assistant IA via l'API Gemini.",
+            "Application web de recensement réalisée en stage, avec gestion des rôles et assistant IA.",
         },
         {
-          title: "Gestion des Bulletins de Notes",
+          title: "Planify",
           pitch:
-            "Projet académique axé sur la mise en place d'un système complet de gestion des notes scolaires des étudiants.",
+            "Application Flutter de planification quotidienne, utilisable hors ligne avec synchronisation Supabase facultative.",
         },
         {
-          title: "Personnalisation Module Odoo",
+          title: "Horizon Voyages",
           pitch:
-            "Adaptation sur mesure du module Employés sous Odoo réalisée dans le cadre de mon parcours académique.",
+            "Site responsive d’agence de voyage présentant destinations, offres, services et formulaire de contact.",
         },
         {
-          title: "Gestion des stocks",
+          title: "OmniStock",
           pitch:
-            "Conception et développement d'une application mobile pour la gestion des stocks.",
+            "Application mobile de gestion de stock avec scanner de codes-barres et API REST FastAPI.",
+        },
+        {
+          title: "Bulletin académique",
+          pitch:
+            "Application Laravel de gestion des élèves, des notes et de génération de bulletins PDF.",
         },
         {
           title: "Portfolio personnel",
           pitch:
-            "Développement d'un portfolio personnel avec des langages modernes de programmation.",
+            "Portfolio bilingue présentant mes projets et mon parcours, avec une page détaillée pour chaque projet.",
         },
       ],
     },
     techStack: {
-      title: "Stack Technique",
+      title: "Compétences & outils",
       subtitle:
-        "Les technologies, langages et outils que j'exploite au quotidien pour bâtir des solutions fiables.",
+        "Un aperçu des technologies utilisées pendant mes projets, ma formation et mon expérience professionnelle.",
       categories: [
-        { title: "Front-End" },
-        { title: "Back-End" },
+        { title: "Front-end" },
+        { title: "Back-end & API" },
         { title: "Mobile" },
-        { title: "Bases de Données" },
-        { title: "DevOps & Outils" },
+        { title: "Data & BI" },
+        { title: "Outils & méthodes" },
       ],
     },
     academic: {
@@ -177,7 +283,7 @@ export const translations = {
     },
     footer: {
       description:
-        "Développeur Full Stack passionné, dédié à la création d'expériences digitales modernes, rapides et intuitives.",
+        "Développeur Full-Stack & Data, je crée des applications web et mobiles et des outils qui rendent les données utiles.",
       available: "Ouvert à de nouvelles opportunités",
       navTitle: "Navigation rapide",
       connectTitle: "Restons en contact",
@@ -207,14 +313,15 @@ export const translations = {
     },
     hero: {
       greeting: "Hi, I'm Kevin",
-      role: "Full Stack",
+      role: "Full-Stack & Data",
       stack: "Developer",
       pitch:
-        "I design and build tailored, high-performance web and mobile applications. From database architecture to smooth user experiences, I bring your ideas to life.",
+        "I build high-performance web and mobile applications, along with data-driven solutions. From database architecture to analysis and visualization with Power BI, I turn your needs into practical, reliable tools.",
       btnProjects: "Explore my work",
       btnCv: "Download CV",
       roles: [
-        "Full Stack Developer",
+        "Full-Stack & Data Developer",
+        "Data & BI Developer",
         "Database Architect",
         "Application Designer",
         "Software Analyst",
@@ -224,9 +331,17 @@ export const translations = {
       badge: "Culture & Mindset",
       title: "About Me",
       paragraph1:
-        "Holding a Bachelor's Degree in Computer Science with a focus on web and mobile development, I enjoy solving complex challenges and building tech solutions that make a real difference.",
+        "With a Bachelor's degree in Computer Science, I build web and mobile applications and work with data analysis and visualization. I enjoy solving practical problems with useful digital solutions.",
       paragraph2:
         "To me, software development is about much more than writing code. It starts with truly understanding real needs, communicating smoothly with the team, and engineering sustainable solutions designed for the end user.",
+      experience: {
+        eyebrow: "Recent experience",
+        role: "Full Stack Developer Intern",
+        organization: "Ministry of Labor, Employment and Public Service",
+        period: "Nov 2025 – Feb 2026",
+        summary:
+          "Built a census application with Laravel, Inertia.js, React, and MySQL, including role-based access and an AI assistant.",
+      },
       highlights: [
         {
           title: "Ownership & Rigor",
@@ -249,9 +364,9 @@ export const translations = {
         { name: "English", level: "Technical proficiency" },
       ],
       stats: [
-        { value: "4+", label: "Projects completed & ongoing" },
-        { value: "8+", label: "Languages & Frameworks mastered" },
-        { value: "3+", label: "Years in the tech field" },
+        { value: "M1", label: "Master's in Computer Science (ongoing)" },
+        { value: "2025–26", label: "Full Stack Developer internship" },
+        { value: "Web · Mobile · Data", label: "Development areas" },
       ],
     },
     contact: {
@@ -277,45 +392,142 @@ export const translations = {
         db: "Database",
         code: "Source code",
         demo: "Live demo",
+        details: "Explore",
+      },
+      detailLabels: {
+        back: "Back to projects",
+        overview: "Overview",
+        approach: "Approach",
+        features: "Key features",
+        stack: "Technologies",
+        repositories: "GitHub repositories",
+        liveDemo: "Visit live site",
+      },
+      details: {
+        "application-recensement": {
+          category: "Web application · Internship",
+          overview:
+            "A census application built during my internship, with role-specific user interfaces and an AI assistant for incident reporting.",
+          approach:
+            "I designed the database architecture and modeled the system with UML. The application uses Laravel, Inertia.js, React, and MySQL; I also optimized SQL queries and performed functional testing.",
+          features: [
+            "Authentication and role-based access control.",
+            "Interfaces tailored to different user roles.",
+            "Gemini assistant for incident reporting.",
+            "UML modeling, SQL optimization, and functional testing.",
+          ],
+          sourceNote:
+            "Built during my internship; the source repository is private and not publicly available.",
+        },
+        planify: {
+          category: "Mobile app · Productivity",
+          overview:
+            "Planify helps capture everyday tasks, build a realistic schedule, and confirm the plan. It works locally first, with optional Supabase synchronization.",
+          approach:
+            "The planning engine deterministically sorts tasks by deadline, priority, and duration. Data stays available offline in SQLite.",
+          features: [
+            "Inbox, Today and Calendar views, plus settings.",
+            "Preview, confirm, and undo a generated schedule.",
+            "Move tasks in the calendar and set optional reminders.",
+            "Optional Supabase sign-in and synchronization.",
+          ],
+        },
+        "horizon-voyages": {
+          category: "Website · Travel",
+          overview:
+            "A responsive showcase website for Horizon Voyages, a bespoke travel agency. It presents destinations, offers, and the agency, with a way to get in touch.",
+          approach:
+            "The interface combines React and TypeScript with route-based navigation and Tailwind CSS to organize pages and provide a consistent mobile and desktop experience.",
+          features: [
+            "Destination and travel offer pages.",
+            "Dedicated pages for the agency and its services.",
+            "A contact form for quote requests.",
+            "Responsive navigation powered by React Router.",
+          ],
+        },
+        omnistock: {
+          category: "Mobile app · Inventory management",
+          overview:
+            "OmniStock is a mobile inventory management app paired with a dedicated API. Its dashboard brings inventory indicators and everyday actions together.",
+          approach:
+            "The Expo/React Native client communicates with a FastAPI REST API. The mobile app and backend live in separate repositories and can be developed independently.",
+          features: [
+            "Browse and manage products and categories.",
+            "Review stock movement history.",
+            "Scan barcodes from the mobile app.",
+            "Dashboard and authentication.",
+          ],
+        },
+        "bulletin-academique": {
+          category: "Web application · Academic project",
+          overview:
+            "A Laravel application for managing grades and generating school report cards. It brings student, class, subject, and result records together.",
+          approach:
+            "The project organizes school data in a web application and generates PDF report cards. The repository documents Laravel 12 and support for MySQL, MariaDB, or SQLite.",
+          features: [
+            "Manage students, classes, and subjects.",
+            "Configure subject coefficients and enter grades.",
+            "Add feedback and generate PDF report cards.",
+            "Dashboard with key statistics and charts.",
+          ],
+        },
+        "portfolio-personnel": {
+          category: "Website · Portfolio",
+          overview:
+            "A bilingual personal portfolio featuring my projects, education, skills, and contact details, with links to public repositories.",
+          approach:
+            "Built with React and Vite, styled with Tailwind CSS, and animated with Framer Motion. Dedicated project pages explain goals, technical choices, and features.",
+          features: [
+            "French and English content.",
+            "A detailed page for each project.",
+            "Light/dark theme and responsive navigation.",
+            "CV download matching the selected language.",
+          ],
+        },
       },
       items: [
         {
-          title: "Census Web Application",
+          title: "Census Application",
           pitch:
-            "Design and development of a census web application for MTEFoP featuring an AI assistant powered by the Gemini API.",
+            "Census web application built during my internship, with role-based access and an AI assistant.",
         },
         {
-          title: "Grade Report System",
+          title: "Planify",
           pitch:
-            "Academic project focused on implementing a full school report card management system for students.",
+            "A Flutter daily planning app that works offline, with optional Supabase synchronization.",
         },
         {
-          title: "Odoo Module Customization",
+          title: "Horizon Voyages",
           pitch:
-            "Custom tailoring of the Employee module in Odoo created as part of my academic coursework.",
+            "Responsive travel agency website showcasing destinations, offers, services, and a contact form.",
         },
         {
-          title: "Inventory Management",
+          title: "OmniStock",
           pitch:
-            "Design and development of a mobile application for inventory management.",
+            "Mobile inventory management app with barcode scanning and a FastAPI REST backend.",
+        },
+        {
+          title: "Academic Report Cards",
+          pitch:
+            "Laravel app for managing students and grades and generating PDF report cards.",
         },
         {
           title: "Personal Portfolio",
           pitch:
-            "Development of a personal portfolio using modern programming languages.",
+            "A bilingual portfolio of my work and experience, with a dedicated page for each project.",
         },
       ],
     },
     techStack: {
-      title: "Tech Stack",
+      title: "Skills & tools",
       subtitle:
-        "Technologies, languages, and tools I use daily to build reliable digital products.",
+        "Technologies used across my projects, education, and professional experience.",
       categories: [
-        { title: "Front-End" },
-        { title: "Back-End" },
+        { title: "Front-end" },
+        { title: "Back-end & APIs" },
         { title: "Mobile" },
-        { title: "Databases" },
-        { title: "DevOps & Tools" },
+        { title: "Data & BI" },
+        { title: "Tools & methods" },
       ],
     },
     academic: {
@@ -371,7 +583,7 @@ export const translations = {
     },
     footer: {
       description:
-        "Passionate Full Stack Developer creating modern, fast, and user-friendly digital experiences.",
+        "Full-Stack & Data Developer creating web and mobile applications and turning data into useful insights.",
       available: "Open to new opportunities",
       navTitle: "Quick Links",
       connectTitle: "Let's stay in touch",
@@ -402,13 +614,14 @@ export const translations = {
     hero: {
       greeting: "Miarahaba, Kevin aho",
       role: "Mpamolavola",
-      stack: "Full Stack",
+      stack: "Full-Stack & Data",
       pitch:
-        "Mamorona fampiharana web sy finday maoderina ary araka ny ilainao aho. Miainga amin'ny firafitry ny angon-drakitra ka hatramin'ny traikefan'ny mpampiasa, mampita aina ny hevitrao aho.",
+        "Mamorona fampiharana web sy finday mahomby mifanaraka amin'ny filàna aho, sady manova ny angon-drakitra ho fanadihadiana sy fanapahan-kevitra. Manomboka amin'ny famolavolana tahiry ka hatramin'ny famakafakana sy fampisehoana amin'ny Power BI, mamorona vahaolana azo ampiharina sy azo itokisana aho.",
       btnProjects: "Hijery ireo asako",
       btnCv: "Haka ny CV-ko",
       roles: [
-        "Mpamolavola Full Stack",
+        "Mpamolavola Full-Stack & Data",
+        "Mpamolavola Data & BI",
         "Arsitekta Angon-drakitra",
         "Mpamorona Fampiharana",
         "Mpanadihady sy Mpamolavola",
@@ -418,9 +631,17 @@ export const translations = {
       badge: "Kolontsaina & Mombamomba",
       title: "Momba ahy",
       paragraph1:
-        "Manana Licence amin'ny Informatika ary liana amin'ny famolavolana tranonkala sy finday aho. Tia mamaha olana sarotra ary vonona hampiasa ny fahaizako nomerika ho an'ny tetikasa manana fiantraikany tsara.",
+        "Manana Licence amin'ny Informatika aho, mamorona fampiharana web sy finday, ary miasa amin'ny famakafakana sy fampisehoana angon-drakitra. Tiako ny mamaha olana azo tsapain-tanana amin'ny vahaolana nomerika ilaina.",
       paragraph2:
         "Amiko, ny fampandrosoana rindrambaiko dia mihoatra lavitra noho ny fanoratana kaody. Izany dia mikasika indrindra ny fahatakarana ny filàn'ny mpanjifa, ny fifandraisana mazava amin'ny ekipa, ary ny famoronana vahaolana maharitra namboarina ho an'ny mpampiasa farany.",
+      experience: {
+        eyebrow: "Traikefa farany",
+        role: "Mpianatra mpamorona Full Stack",
+        organization: "Minisitry ny Asa, ny Fampananana ary ny Asam-panjakana",
+        period: "Nov. 2025 – Feb. 2026",
+        summary:
+          "Fampandrosoana fampiharana fanisam-bahoaka tamin'ny Laravel, Inertia.js, React ary MySQL, misy fitantanana andraikitra sy mpanampy IA.",
+      },
       highlights: [
         {
           title: "Mahaleotena & Marim-pototra",
@@ -443,9 +664,9 @@ export const translations = {
         { name: "Anglisy", level: "Fahatakarana ara-teknika" },
       ],
       stats: [
-        { value: "4+", label: "Tetikasa vita sy am-panatanterahana" },
-        { value: "8+", label: "Fiteny & Frameworks voafehy" },
-        { value: "3+", label: "Taona teo amin'ny tontolon'ny Informatika" },
+        { value: "M1", label: "Master amin'ny Informatika (mbola mianatra)" },
+        { value: "2025–26", label: "Stage développeur Full Stack" },
+        { value: "Web · Mobile · Data", label: "Sehatra fampandrosoana" },
       ],
     },
     contact: {
@@ -472,40 +693,51 @@ export const translations = {
         db: "Angon-drakitra",
         code: "Kaody fototra",
         demo: "Andrana",
+        details: "Hijery",
       },
       items: [
         {
-          title: "Fampiharana Fisoratana Anarana",
+          title: "Fampiharana fanisam-bahoaka",
           pitch:
-            "Famolavolana sy fampandrosoana fampiharana web ho an'ny MTEFoP miaraka amin'ny mpanampy IA amin'ny alalan'ny API Gemini.",
+            "Fampiharana web fanisam-bahoaka natao nandritra ny stage, misy fitantanana andraikitra sy mpanampy AI.",
         },
         {
-          title: "Fitantanana Bulletin de Note",
+          title: "Planify",
           pitch:
-            "Tetikasa akademika amin'ny fametrahana rafitra fitantanana naoty an-sekoly ho an'ny mpianatra.",
+            "Fampiharana Flutter handaminana ny asa andavanandro, mandeha tsy misy Internet miaraka amin'ny sync Supabase azo isafidianana.",
         },
         {
-          title: "Fampifanarahana ny Module Odoo",
+          title: "Horizon Voyages",
           pitch:
-            "Fanitsiana araka ny ilaina ny module Mpiasa ao amin'ny Odoo nandritra ny lalam-piofanako.",
+            "Tranonkalan'ny masoivoho fizahantany mampiseho toerana, tolotra ary taratasy fifandraisana.",
         },
         {
-          title: "Fitantanana Rendéz-vous Ara-pahasalamana",
+          title: "OmniStock",
           pitch:
-            "Famolavolana sy fampandrosoana fampiharana web sy finday ho an'ny fitantanana ny rendez-vous ara-pahasalamana.",
+            "Fampiharana finday fitantanana tahiry misy scanner barcode sy API FastAPI.",
+        },
+        {
+          title: "Bulletin akademika",
+          pitch:
+            "Fampiharana Laravel fitantanana mpianatra sy naoty ary famoronana bulletin PDF.",
+        },
+        {
+          title: "Portfolio manokana",
+          pitch:
+            "Portfolio amin'ny teny roa mampiseho ny tetikasa sy ny lalam-piofanako, misy pejy manokana isaky ny tetikasa.",
         },
       ],
     },
     techStack: {
-      title: "Fitaovana & Teknolojia",
+      title: "Fahaizana & fitaovana",
       subtitle:
-        "Ireo teknolojia, fiteny ary fitaovana ampiasako isan'andro mba hananganana vahaolana azo antoka.",
+        "Ireo teknolojia nampiasaiko tamin'ny tetikasa, ny fianarana ary ny traikefa arak'asa.",
       categories: [
-        { title: "Front-End" },
-        { title: "Back-End" },
+        { title: "Front-end" },
+        { title: "Back-end & API" },
         { title: "Mobile" },
-        { title: "Angon-drakitra" },
-        { title: "DevOps & Fitaovana" },
+        { title: "Data & BI" },
+        { title: "Fitaovana & fomba fiasa" },
       ],
     },
     academic: {
@@ -559,7 +791,7 @@ export const translations = {
     },
     footer: {
       description:
-        "Mpamolavola Full Stack manana fientanam-po amin'ny famoronana sehatra nomerika maoderina, haingana ary mora ampiasaina.",
+        "Mpamolavola Full-Stack & Data mamorona fampiharana web sy finday ary mamadika ny angon-drakitra ho fahalalana azo ampiasaina.",
       available: "Azo raisina ho an'ny fahafahana vaovao",
       navTitle: "Fizahavana haingana",
       connectTitle: "Andao hifandray hatrany",

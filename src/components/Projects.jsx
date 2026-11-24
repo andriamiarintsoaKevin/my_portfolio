@@ -1,96 +1,24 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { translations } from "../translations";
+import { projectCatalog } from "../data/projects";
 import ProjectCard from "./ProjectCard";
 import LiveDemoModal from "./LiveDemoModal";
 
-const INITIAL_PROJECT_COUNT = 3; // 4 projets affichés par défaut
+const INITIAL_PROJECT_COUNT = 3;
 
-export default function Projects({ lang = "fr" }) {
-  const t = translations[lang].projects;
+export default function Projects({ lang = "fr", onNavigate }) {
+  const t = translations[lang]?.projects || translations.fr.projects;
   const [activeDemoProject, setActiveDemoProject] = useState(null);
   const [showAll, setShowAll] = useState(false);
 
-  const rawProjects = [
-    {
-      type: "internship",
-      status: "completed",
-      images: [
-        "/img/prj1_1.png",
-        "/img/prj1_2.png",
-        "/img/prj1_3.png",
-        "/img/prj1_4.png",
-      ],
-      stack: {
-        front: ["ReactJS", "TailwindCSS", "Vite", "InertiaJS"],
-        back: ["Laravel"],
-        db: ["MySQL"],
-      },
-      demoUrl: null,
-      githubUrl: null,
-    },
-    {
-      type: "academic",
-      status: "completed",
-      images: ["/img/prj2_1.png", "/img/prj2_2.png", "/img/prj2_3.png"],
-      stack: {
-        front: ["Laravel Blade", "Bootstrap"],
-        back: ["Laravel"],
-        db: ["MySQL"],
-      },
-      demoUrl: null,
-      githubUrl: "https://github.com/andriamiarintsoaKevin",
-    },
-    {
-      type: "academic",
-      status: "completed",
-      images: ["/img/prj3_1.png", "/img/prj3_2.png"],
-      stack: {
-        front: ["XML"],
-        back: ["Python"],
-        db: ["PostgreSQL"],
-      },
-      demoUrl: null,
-      githubUrl: null,
-    },
-    // Projets supplémentaires (visibles au clic sur "Voir plus")
-    {
-      type: "personal",
-      status: "in-progress",
-      images: ["/img/prj4_1.png", "/img/prj4_2.png"],
-      imageFit: "contain",
-      stack: {
-        front: ["React Native"],
-        back: ["FastAPI", "Python"],
-        db: ["PostgreSQL"],
-      },
-      demoUrl: null,
-      githubUrl: "https://github.com/andriamiarintsoaKevin",
-    },
-    {
-      type: "personal",
-      status: "completed",
-      images: ["/img/portfolio_1.png", "/img/portfolio_2.png"],
-      stack: {
-        front: ["ReactJS", "TailwindCSS", "Vite"],
-        back: [],
-        db: [],
-      },
-      demoUrl: null,
-      githubUrl: "https://github.com/andriamiarintsoaKevin",
-    },
-  ];
-
-  // Optimisation du calcul de la liste des projets
-  const projectsList = useMemo(() => {
-    return rawProjects.map((project, index) => ({
+  const projectsList = projectCatalog.map((project, index) => ({
       ...project,
+      githubUrl: project.repoLinks[0]?.url,
       title: t.items[index]?.title || `Projet ${index + 1}`,
       pitch: t.items[index]?.pitch || "",
     }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [t.items]);
 
   const visibleProjects = showAll
     ? projectsList
@@ -99,18 +27,16 @@ export default function Projects({ lang = "fr" }) {
   return (
     <section
       id="projects"
-      className="relative py-16 md:py-24 transition-colors duration-300 overflow-hidden"
+      className="relative py-20 md:py-28 transition-colors duration-300 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* En-tête */}
         <div className="text-left mb-10">
-          <div className="flex items-center gap-2.5">
-            <span className="text-primary font-mono text-xs md:text-sm font-bold uppercase tracking-wider">
-              {t.title}
-            </span>
-            <div className="w-8 h-0.5 bg-primary/80 rounded-full" />
+          <div className="flex items-center gap-3">
+            <span className="section-kicker">{t.title}</span>
+            <span className="w-10 h-px bg-primary/70" />
           </div>
-          <p className="text-muted-foreground max-w-xl text-xs md:text-sm mt-2 leading-relaxed">
+          <p className="text-muted-foreground max-w-2xl text-sm md:text-base mt-3 leading-relaxed">
             {t.subtitle}
           </p>
         </div>
@@ -125,6 +51,7 @@ export default function Projects({ lang = "fr" }) {
               lang={lang}
               t={t}
               onOpenDemo={setActiveDemoProject}
+              onOpenDetails={onNavigate}
             />
           ))}
         </div>

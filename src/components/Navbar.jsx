@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { translations } from "../translations";
 
-export default function Navbar({ lang, setLang }) {
+export default function Navbar({ lang, setLang, isProjectPage = false }) {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("theme") || "dark";
@@ -34,11 +34,11 @@ export default function Navbar({ lang, setLang }) {
   };
 
   const navLinks = [
-    { name: t.home, href: "#hero", id: "hero" },
-    { name: t.about, href: "#about", id: "about" },
-    { name: t.academic, href: "#academic", id: "academic" },
-    { name: t.stack, href: "#stack", id: "stack" },
-    { name: t.projects, href: "#projects", id: "projects" },
+    { name: t.home, href: isProjectPage ? "/#hero" : "#hero", id: "hero" },
+    { name: t.projects, href: isProjectPage ? "/#projects" : "#projects", id: "projects" },
+    { name: t.about, href: isProjectPage ? "/#about" : "#about", id: "about" },
+    { name: t.stack, href: isProjectPage ? "/#stack" : "#stack", id: "stack" },
+    { name: t.academic, href: isProjectPage ? "/#academic" : "#academic", id: "academic" },
   ];
 
   useEffect(() => {
@@ -54,7 +54,9 @@ export default function Navbar({ lang, setLang }) {
 
   // 3. Détection de la section active au scroll (Corrigée)
   useEffect(() => {
-    const sectionIds = ["hero", "about", "academic", "stack", "projects"];
+    if (isProjectPage) return;
+
+    const sectionIds = ["hero", "projects", "about", "stack", "academic"];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -75,7 +77,7 @@ export default function Navbar({ lang, setLang }) {
 
     sections.forEach((section) => observer.observe(section));
     return () => sections.forEach((section) => observer.unobserve(section));
-  }, []);
+  }, [isProjectPage]);
 
   return (
     <nav className="fixed top-0 left-0 w-full bg-background/80 backdrop-blur-md border-b border-border/60 z-50 transition-colors duration-300">
@@ -83,7 +85,7 @@ export default function Navbar({ lang, setLang }) {
 
         {/* Logo */}
         <a
-          href="#hero"
+          href={isProjectPage ? "/#hero" : "#hero"}
           className="group flex items-center gap-1.5 text-foreground tracking-wide hover:opacity-95 transition-opacity overflow-hidden"
         >
           {/* Icône / Image du logo */}
@@ -165,7 +167,7 @@ export default function Navbar({ lang, setLang }) {
 
           {/* Contact */}
           <Button
-            render={<a href="#contact" />}
+            render={<a href={isProjectPage ? "/#contact" : "#contact"} />}
             size="sm"
             className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs gap-1 h-7 px-3 text-[11px] font-semibold rounded-lg"
           >
@@ -234,7 +236,7 @@ export default function Navbar({ lang, setLang }) {
                 <div className="h-px bg-border/60 w-full" />
 
                 <Button
-                  render={<a href="#contact" />}
+                  render={<a href={isProjectPage ? "/#contact" : "#contact"} />}
                   size="sm"
                   className="w-full bg-primary text-primary-foreground font-mono font-bold rounded-lg py-1.5 text-[11px] gap-1.5"
                   onClick={() => setOpen(false)}
