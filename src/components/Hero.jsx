@@ -191,7 +191,7 @@ export default function Hero({ lang = "fr" }) {
             {/* Avatar Container */}
             <div className="relative z-10 w-52 h-52 md:w-64 md:h-64 rounded-full overflow-hidden border-2 border-primary/50 bg-card shadow-xl shadow-primary/10">
               <img
-                src={"img/me.png"}
+                src={"img/me.jpeg"}
                 alt="Tsilavina Kevin ANDRIAMIARINTSOA"
                 className="w-full h-full object-cover"
               />
